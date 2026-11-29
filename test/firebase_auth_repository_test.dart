@@ -12,14 +12,12 @@ void main() {
       profiles: _FailingProfileRepository(),
     );
 
-    await expectLater(
-      repository.signIn(
-        email: 'person@example.com',
-        password: 'secret123',
-      ),
-      throwsA(isA<AccountProfileSyncException>()),
+    final UserCredential credential = await repository.signIn(
+      email: 'person@example.com',
+      password: 'secret123',
     );
 
+    expect(credential.user!.uid, 'rooh-test-user');
     expect(auth.signOutCalls, 0);
     expect(auth.currentUser, isNotNull);
     expect(auth.currentUser!.uid, 'rooh-test-user');
@@ -28,26 +26,29 @@ void main() {
 
 class _FakeFirebaseAuth implements FirebaseAuth {
   final User _user = _FakeUser();
+  User? _currentUser;
   int signOutCalls = 0;
 
   @override
-  User? get currentUser => _user;
+  User? get currentUser => _currentUser;
 
   @override
   Future<UserCredential> signInWithEmailAndPassword({
     required String email,
     required String password,
   }) async {
+    _currentUser = _user;
     return _FakeUserCredential(_user);
   }
 
   @override
   Future<void> signOut() async {
     signOutCalls += 1;
+    _currentUser = null;
   }
 
   @override
-  Stream<User?> userChanges() => Stream<User?>.value(_user);
+  Stream<User?> authStateChanges() => Stream<User?>.value(_currentUser);
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
