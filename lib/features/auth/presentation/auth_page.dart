@@ -109,12 +109,6 @@ class _AuthPageState extends State<AuthPage> {
       }
     } on FirebaseAuthException catch (error) {
       _setFeedback(_authErrorMessage(error), isError: true);
-    } on AccountProfileSyncException {
-      _setFeedback(
-        'تم التعامل مع الحساب، لكن تعذرت مزامنة ملفك الشخصي. '
-        'تحقق من اتصال قاعدة البيانات ثم أعد المحاولة.',
-        isError: true,
-      );
     } catch (_) {
       _setFeedback(
         'تعذر إكمال العملية حالياً. تحقق من اتصال الإنترنت وحاول مجدداً.',
