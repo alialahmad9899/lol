@@ -5,7 +5,7 @@ import 'package:rooh_app/features/auth/data/firebase_auth_repository.dart';
 import 'package:rooh_app/features/profile/data/firestore_profile_repository.dart';
 
 void main() {
-  test('keeps the authenticated session when profile sync fails', () async {
+  test('keeps an existing authenticated session when profile sync fails', () async {
     final _FakeFirebaseAuth auth = _FakeFirebaseAuth();
     final FirebaseAuthRepository repository = FirebaseAuthRepository(
       auth: auth,
@@ -15,6 +15,26 @@ void main() {
     final UserCredential credential = await repository.signIn(
       email: 'person@example.com',
       password: 'secret123',
+    );
+
+    expect(credential.user!.uid, 'rooh-test-user');
+    expect(auth.signOutCalls, 0);
+    expect(auth.currentUser, isNotNull);
+    expect(auth.currentUser!.uid, 'rooh-test-user');
+    expect(await repository.authStateChanges.first, same(auth.currentUser));
+  });
+
+  test('keeps a newly created account active when initial profile sync fails', () async {
+    final _FakeFirebaseAuth auth = _FakeFirebaseAuth();
+    final FirebaseAuthRepository repository = FirebaseAuthRepository(
+      auth: auth,
+      profiles: _FailingProfileRepository(),
+    );
+
+    final UserCredential credential = await repository.createAccount(
+      email: 'person@example.com',
+      password: 'secret123',
+      displayName: 'رُوح',
     );
 
     expect(credential.user!.uid, 'rooh-test-user');
@@ -31,6 +51,15 @@ class _FakeFirebaseAuth implements FirebaseAuth {
 
   @override
   User? get currentUser => _currentUser;
+
+  @override
+  Future<UserCredential> createUserWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    _currentUser = _user;
+    return _FakeUserCredential(_user);
+  }
 
   @override
   Future<UserCredential> signInWithEmailAndPassword({
