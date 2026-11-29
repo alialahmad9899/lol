@@ -23,6 +23,7 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   late final FirestoreProfileRepository _repository =
       widget.repository ?? FirestoreProfileRepository();
+  bool _isRetryingProfile = false;
 
   void _showMessage(String message, {bool isError = false}) {
     if (!mounted) return;
@@ -107,6 +108,36 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  Future<void> _retryProfileSetup() async {
+    if (_isRetryingProfile) return;
+    setState(() => _isRetryingProfile = true);
+    try {
+      await _repository.ensureProfile(widget.user);
+      _showMessage('تم تجهيز ملفك الشخصي بنجاح.');
+    } catch (_) {
+      _showMessage(
+        'تعذر تجهيز الملف حالياً. حسابك ما زال مسجلاً؛ تحقق من اتصال Firestore وقواعد الأمان وحاول مجدداً.',
+        isError: true,
+      );
+    } finally {
+      if (mounted) setState(() => _isRetryingProfile = false);
+    }
+  }
+
+  Widget _profileRetryButton() {
+    return OutlinedButton.icon(
+      onPressed: _isRetryingProfile ? null : _retryProfileSetup,
+      icon: _isRetryingProfile
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Icon(Icons.refresh_rounded),
+      label: Text(_isRetryingProfile ? 'جارٍ إعادة المحاولة...' : 'إعادة المحاولة'),
+    );
+  }
+
   Future<void> _signOut() async {
     final Future<void> Function()? callback = widget.onSignOut;
     if (callback == null) {
@@ -143,21 +174,23 @@ class _ProfilePageState extends State<ProfilePage> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return const _ProfileMessage(
+            return _ProfileMessage(
               icon: Icons.cloud_off_outlined,
               title: 'تعذر تحميل الملف الشخصي',
               message:
-                  'تأكد من تفعيل قاعدة Firestore ونشر قواعد الأمان، ثم أعد المحاولة.',
+                  'حسابك ما زال مسجلاً. تحقق من اتصال Firestore وقواعد الأمان ثم أعد المحاولة.',
+              action: _profileRetryButton(),
             );
           }
 
           final Map<String, dynamic>? profile = snapshot.data;
           if (profile == null) {
-            return const _ProfileMessage(
+            return _ProfileMessage(
               icon: Icons.person_off_outlined,
               title: 'ملفك الشخصي غير مكتمل',
               message:
-                  'تعذر العثور على ملفك الشخصي أو إنشاؤه حالياً. حسابك ما زال مسجلاً؛ تحقق من اتصال Firestore وقواعد الأمان ثم أعد المحاولة، ولا حاجة لتسجيل الخروج.',
+                  'تعذر العثور على ملفك الشخصي أو إنشاؤه حالياً. حسابك ما زال مسجلاً؛ أعد المحاولة بعد التحقق من اتصال Firestore وقواعد الأمان، ولا حاجة لتسجيل الخروج.',
+              action: _profileRetryButton(),
             );
           }
 
@@ -335,11 +368,13 @@ class _ProfileMessage extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.message,
+    this.action,
   });
 
   final IconData icon;
   final String title;
   final String message;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -365,6 +400,10 @@ class _ProfileMessage extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
+            if (action != null) ...<Widget>[
+              const SizedBox(height: 16),
+              action!,
+            ],
           ],
         ),
       ),
