@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../profile/data/firestore_profile_repository.dart';
@@ -12,7 +14,7 @@ class FirebaseAuthRepository {
   final FirebaseAuth _auth;
   final FirestoreProfileRepository _profiles;
 
-  Stream<User?> get authStateChanges => _auth.userChanges();
+  Stream<User?> get authStateChanges => _auth.authStateChanges();
 
   User? get currentUser => _auth.currentUser;
 
@@ -48,7 +50,7 @@ class FirebaseAuthRepository {
       dailyTimeMinutes: dailyTimeMinutes,
       preferredTime: preferredTime,
     );
-    // Email confirmation is not required for entry in release one.
+    // Email confirmation is intentionally not required for release one.
     return credential;
   }
 
@@ -60,6 +62,8 @@ class FirebaseAuthRepository {
       email: email.trim(),
       password: password,
     );
+
+    // A profile-sync problem must never invalidate a successful sign-in.
     await _syncProfile(credential.user);
     return credential;
   }
@@ -100,31 +104,14 @@ class FirebaseAuthRepository {
         preferredTime: preferredTime,
       );
     } catch (error, stackTrace) {
-      try {
-        await _auth.signOut();
-      } catch (_) {
-        // Preserve the original profile synchronization failure.
-      }
-      Error.throwWithStackTrace(
-        AccountProfileSyncException(userId: user.uid, cause: error),
-        stackTrace,
+      // Keep the Firebase Auth session active. The profile sync can be retried
+      // on the next successful sign-in when Firestore is reachable again.
+      developer.log(
+        'Profile synchronization deferred; authenticated session kept.',
+        name: 'rooh.auth',
+        error: error,
+        stackTrace: stackTrace,
       );
     }
-  }
-}
-
-class AccountProfileSyncException implements Exception {
-  const AccountProfileSyncException({
-    required this.userId,
-    required this.cause,
-  });
-
-  final String userId;
-  final Object cause;
-
-  @override
-  String toString() {
-    return 'تم إنشاء/تسجيل الحساب، لكن تعذرت مزامنة الملف الشخصي '
-        'للمستخدم $userId: $cause';
   }
 }
