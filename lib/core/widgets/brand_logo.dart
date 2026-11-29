@@ -12,7 +12,7 @@ class BrandLogo extends StatelessWidget {
     return SizedBox.square(
       dimension: size,
       child: Image.asset(
-        'assets/branding/logo.png',
+        'assets/branding/logo.webp',
         width: size,
         height: size,
         fit: BoxFit.contain,
