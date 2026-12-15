@@ -22,6 +22,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/branding/logo.webp
+    - assets/fonts/OFL.txt
   fonts:
     - family: NotoSansArabic
       fonts:

@@ -17,6 +17,7 @@ abstract final class RoohTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'NotoSansArabic',
       colorScheme: colorScheme.copyWith(
         primary: primary,
         secondary: accent,
@@ -31,6 +32,7 @@ abstract final class RoohTheme {
         centerTitle: false,
       ),
       textTheme: ThemeData.light().textTheme.apply(
+            fontFamily: 'NotoSansArabic',
             bodyColor: ink,
             displayColor: ink,
           ),
