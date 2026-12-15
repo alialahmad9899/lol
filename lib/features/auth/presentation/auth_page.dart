@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/brand_logo.dart';
 import '../data/firebase_auth_repository.dart';
-import '../../profile/presentation/legal_documents_page.dart';
 import '../domain/auth_input_validator.dart';
 
 class AuthPage extends StatefulWidget {
@@ -52,7 +51,6 @@ class _AuthPageState extends State<AuthPage> {
   bool _hidePassword = true;
   String? _feedback;
   bool _feedbackIsError = false;
-  bool _acceptedLegalTerms = false;
 
   @override
   void dispose() {
@@ -67,10 +65,6 @@ class _AuthPageState extends State<AuthPage> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    if (_isCreatingAccount && !_acceptedLegalTerms) {
-      _setFeedback('يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية قبل إنشاء الحساب.');
-      return;
-    }
     if (_isCreatingAccount && _selectedInterests.isEmpty) {
       _setFeedback('اختر مجالاً واحداً على الأقل حتى نخصص تجربتك في رُوح.');
       return;
@@ -106,7 +100,6 @@ class _AuthPageState extends State<AuthPage> {
           preferredContentStyle: _preferredContentStyle,
           dailyTimeMinutes: _dailyTimeMinutes,
           preferredTime: _preferredTime,
-          acceptedLegalVersion: '1.0',
         );
       } else {
         await widget.repository.signIn(
@@ -161,14 +154,6 @@ class _AuthPageState extends State<AuthPage> {
       _feedback = message;
       _feedbackIsError = isError;
     });
-  }
-
-  void _openLegal(LegalDocumentType type) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (BuildContext context) => LegalDocumentPage(type: type),
-      ),
-    );
   }
 
   String _authErrorMessage(FirebaseAuthException error) {
@@ -546,41 +531,6 @@ class _AuthPageState extends State<AuthPage> {
                       ),
                       const SizedBox(height: 14),
                     ],
-                    if (_isCreatingAccount) ...<Widget>[
-                      CheckboxListTile(
-                        value: _acceptedLegalTerms,
-                        onChanged: _isBusy
-                            ? null
-                            : (bool? value) => setState(
-                                  () => _acceptedLegalTerms = value ?? false,
-                                ),
-                        controlAffinity: ListTileControlAffinity.leading,
-                        contentPadding: EdgeInsets.zero,
-                        dense: true,
-                        title: const Text(
-                          'أوافق على شروط الاستخدام وسياسة الخصوصية',
-                          style: TextStyle(fontSize: 13),
-                        ),
-                      ),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        children: <Widget>[
-                          TextButton(
-                            onPressed: _isBusy
-                                ? null
-                                : () => _openLegal(LegalDocumentType.terms),
-                            child: const Text('قراءة شروط الاستخدام'),
-                          ),
-                          TextButton(
-                            onPressed: _isBusy
-                                ? null
-                                : () => _openLegal(LegalDocumentType.privacy),
-                            child: const Text('قراءة سياسة الخصوصية'),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                    ],
                     FilledButton(
                       onPressed: _isBusy ? null : _submit,
                       child: _isBusy
@@ -602,7 +552,6 @@ class _AuthPageState extends State<AuthPage> {
                           : () {
                               setState(() {
                                 _isCreatingAccount = !_isCreatingAccount;
-                                _acceptedLegalTerms = false;
                                 _feedback = null;
                               });
                             },
@@ -611,20 +560,6 @@ class _AuthPageState extends State<AuthPage> {
                             ? 'لديك حساب؟ سجّل الدخول'
                             : 'ليس لديك حساب؟ أنشئ حساباً',
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      children: <Widget>[
-                        TextButton(
-                          onPressed: () => _openLegal(LegalDocumentType.privacy),
-                          child: const Text('سياسة الخصوصية'),
-                        ),
-                        TextButton(
-                          onPressed: () => _openLegal(LegalDocumentType.terms),
-                          child: const Text('شروط الاستخدام'),
-                        ),
-                      ],
                     ),
                   ],
                 ),

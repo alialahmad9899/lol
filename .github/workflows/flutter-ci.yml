@@ -74,3 +74,23 @@ jobs:
           name: rooh-android-release-test
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+
+      - name: Build ABI-specific release APKs
+        run: flutter build apk --release --split-per-abi
+
+      - name: Upload ABI-specific test APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: rooh-android-release-split-test
+          path: build/app/outputs/flutter-apk/app-*-release.apk
+          if-no-files-found: error
+
+      - name: Build Android App Bundle
+        run: flutter build appbundle --release
+
+      - name: Upload release-mode test App Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: rooh-android-appbundle-test
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

@@ -138,3 +138,23 @@ firebase emulators:start --only auth,firestore
 لا تضع Service Account JSON أو مفاتيح Admin SDK في Flutter أو GitHub.
 
 راجع [خطة Firebase الرسمية](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) و[دليل Firebase Security Rules](https://firebase.google.com/docs/firestore/security/get-started) قبل أي توسعة.
+
+
+## 9. توقيع نسخة Android Release
+
+لا تضع ملف المفتاح أو كلمات مروره في GitHub أو داخل المحادثة. أنشئ مفتاح إصدار على جهازك باستخدام Java \`keytool\`:
+
+\`\`\`bash
+keytool -genkeypair -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias rooh-upload
+\`\`\`
+
+ضع \`upload-keystore.jks\` داخل مجلد \`android/\`، وأنشئ \`android/key.properties\` محلياً فقط:
+
+\`\`\`properties
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=rooh-upload
+storeFile=upload-keystore.jks
+\`\`\`
+
+ملف \`android/key.properties\` وملفات \`.jks\` و\`.keystore\` مستثناة من Git. إعداد Gradle يستخدم هذا المفتاح عند توفر الإعدادات الأربعة، ويستخدم مفتاح Debug فقط للنسخ التجريبية عند غياب ملف الإعداد. لا ترفع نسخة موقّعة بمفتاح Debug على أنها إصدار إنتاجي.

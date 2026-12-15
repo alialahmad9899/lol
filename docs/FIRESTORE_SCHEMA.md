@@ -26,6 +26,8 @@
 | `createdAt` | timestamp | يحدده الخادم |
 | `updatedAt` | timestamp | يحدده الخادم |
 | `schemaVersion` | number | القيمة الحالية 1 |
+| `acceptedLegalVersion` | string | اختياري عند إنشاء الحساب؛ الإصدار الذي وافق عليه المستخدم (`1.0`) |
+| `acceptedLegalAt` | timestamp | اختياري؛ وقت الموافقة الذي يحدده الخادم |
 
 لا يسمح للمستخدم بتغيير UID أو البريد أو تاريخ الإنشاء أو schemaVersion أو أي دور إداري.
 
@@ -221,3 +223,9 @@ npm run test:rules
 ## حالة النشر
 
 هذا المخطط يعكس بنية الكود في فرع التطوير. قاعدة Firestore الفعلية موجودة باسم `(default)` في المنطقة `europe-west4`. لم يتم تأكيد نشر `firestore.rules` أو `firestore.indexes.json` على مشروع `ali9899-59774` بعد.
+
+
+## 10. حذف الحساب وبياناته
+عند طلب المستخدم حذف الحساب، يعيد التطبيق التحقق من كلمة مرور Firebase Authentication ثم يحذف سجلات المستخدم في المجموعات الفرعية المعروفة \`savedContent\` و\`contentProgress\` و\`enrollments\` و\`programEnrollments\` على دفعات، ويحذف مستند \`admins/{uid}\` الخاص به إن وُجد، ثم مستند \`users/{uid}\`، وبعد ذلك يحذف حساب Firebase Authentication.
+
+لا تشمل هذه العملية أي ملفات أو محتوى عام أو سجلات تخص مستخدمين آخرين. إذا أضيفت مجموعة فرعية جديدة تحت \`users/{uid}\` مستقبلاً، يجب إضافتها إلى قائمة الحذف واختبارها قبل إطلاق الإصدار الذي يستخدمها.

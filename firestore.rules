@@ -50,9 +50,7 @@ service cloud.firestore {
           'country',
           'preferredContentStyle',
           'dailyTimeMinutes',
-          'preferredTime',
-          'acceptedLegalVersion',
-          'acceptedLegalAt'
+          'preferredTime'
         ])
         && data.keys().hasAll([
           'uid',
@@ -74,17 +72,13 @@ service cloud.firestore {
         && (!('primaryGoal' in data.keys())
           || (data.primaryGoal is string && data.primaryGoal.size() <= 120))
         && data.schemaVersion == 1
-        && (('acceptedLegalVersion' in data.keys()) == ('acceptedLegalAt' in data.keys()))
-        && (!('acceptedLegalVersion' in data.keys()) || data.acceptedLegalVersion == '1.0')
-        && (!('acceptedLegalAt' in data.keys()) || data.acceptedLegalAt == request.time)
         && validOptionalProfileFields(data);
     }
 
     match /admins/{adminUid} {
-      // An account may verify or revoke only its own admin membership.
+      // An account may verify only its own admin membership document.
       allow get: if isOwner(adminUid);
-      allow delete: if isOwner(adminUid);
-      allow list, create, update: if false;
+      allow list, create, update, delete: if false;
     }
 
     match /users/{userId} {
@@ -126,8 +120,7 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time
         && validOptionalProfileFields(request.resource.data);
 
-      // A user can remove their own profile after client-side cleanup of known subcollections.
-      allow delete: if isOwner(userId);
+      allow delete: if false;
 
       match /savedContent/{contentId} {
         allow get, list: if isOwner(userId);
@@ -304,7 +297,7 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time
         );
 
-      allow delete: if isAdmin() || isOwner(userId);
+      allow delete: if isAdmin();
     }
 
     match /courses/{courseId} {
@@ -389,7 +382,7 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time
         );
 
-      allow delete: if isAdmin() || isOwner(userId);
+      allow delete: if isAdmin();
     }
   }
 }
