@@ -31,6 +31,7 @@ class FirebaseAuthRepository {
     String? preferredContentStyle,
     int? dailyTimeMinutes,
     String? preferredTime,
+    String? acceptedLegalVersion,
   }) async {
     final UserCredential credential =
         await _auth.createUserWithEmailAndPassword(
@@ -49,6 +50,7 @@ class FirebaseAuthRepository {
       preferredContentStyle: preferredContentStyle,
       dailyTimeMinutes: dailyTimeMinutes,
       preferredTime: preferredTime,
+      acceptedLegalVersion: acceptedLegalVersion,
     );
     // Email confirmation is intentionally not required for release one.
     return credential;
@@ -86,6 +88,7 @@ class FirebaseAuthRepository {
     String? preferredContentStyle,
     int? dailyTimeMinutes,
     String? preferredTime,
+    String? acceptedLegalVersion,
   }) async {
     if (user == null) return;
 
@@ -102,6 +105,7 @@ class FirebaseAuthRepository {
         preferredContentStyle: preferredContentStyle,
         dailyTimeMinutes: dailyTimeMinutes,
         preferredTime: preferredTime,
+        acceptedLegalVersion: acceptedLegalVersion,
       );
     } catch (error, stackTrace) {
       // Keep the Firebase Auth session active. The profile sync can be retried
