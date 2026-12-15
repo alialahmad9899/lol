@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../data/firestore_profile_repository.dart';
+import 'legal_documents_page.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({
@@ -24,6 +25,7 @@ class _ProfilePageState extends State<ProfilePage> {
   late final FirestoreProfileRepository _repository =
       widget.repository ?? FirestoreProfileRepository();
   bool _isRetryingProfile = false;
+  bool _isDeletingAccount = false;
 
   void _showMessage(String message, {bool isError = false}) {
     if (!mounted) return;
@@ -138,6 +140,110 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
+  void _openLegal(LegalDocumentType type) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => LegalDocumentPage(type: type),
+      ),
+    );
+  }
+
+  Future<void> _deleteAccount() async {
+    if (_isDeletingAccount) return;
+    final String? email = widget.user.email;
+    final bool supportsPassword = widget.user.providerData.any(
+      (UserInfo info) => info.providerId == EmailAuthProvider.PROVIDER_ID,
+    );
+    if (email == null || !supportsPassword) {
+      _showMessage(
+        'حذف الحساب متاح حالياً للحسابات المسجلة بالبريد وكلمة المرور فقط.',
+        isError: true,
+      );
+      return;
+    }
+
+    final TextEditingController passwordController = TextEditingController();
+    final bool confirmed = await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (BuildContext dialogContext) => AlertDialog(
+            title: const Text('حذف الحساب نهائياً؟'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                const Text(
+                  'سيتم حذف ملفك الشخصي ومحفوظاتك وتقدمك وتسجيلاتك، ثم حذف حساب الدخول. لا يمكن التراجع عن هذه العملية.',
+                  style: TextStyle(height: 1.6),
+                ),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  autofocus: true,
+                  decoration: const InputDecoration(
+                    labelText: 'أدخل كلمة المرور للتأكيد',
+                    prefixIcon: Icon(Icons.lock_outline_rounded),
+                  ),
+                ),
+              ],
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text('إلغاء'),
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF9B382B),
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text('حذف نهائي'),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    final String password = passwordController.text;
+    passwordController.dispose();
+    if (!confirmed) return;
+    if (password.isEmpty) {
+      _showMessage('أدخل كلمة المرور لتأكيد حذف الحساب.', isError: true);
+      return;
+    }
+
+    setState(() => _isDeletingAccount = true);
+    try {
+      final AuthCredential credential = EmailAuthProvider.credential(
+        email: email,
+        password: password,
+      );
+      await widget.user.reauthenticateWithCredential(credential);
+      await _repository.deleteAccountData(widget.user);
+      await widget.user.delete();
+      // AuthGate reacts to the changed Firebase Auth state.
+    } on FirebaseAuthException catch (error) {
+      final String message = switch (error.code) {
+        'wrong-password' || 'invalid-credential' =>
+          'كلمة المرور غير صحيحة. لم يكتمل حذف الحساب.',
+        'requires-recent-login' =>
+          'تعذرت إعادة التحقق من الحساب. سجّل الدخول مجدداً ثم أعد المحاولة.',
+        'network-request-failed' =>
+          'انقطع الاتصال أثناء الحذف. تحقق من الإنترنت وأعد المحاولة.',
+        _ => 'تعذر حذف الحساب حالياً: ' + error.code + '. يمكنك إعادة المحاولة.',
+      };
+      _showMessage(message, isError: true);
+    } catch (_) {
+      _showMessage(
+        'تعذر حذف جميع بيانات الحساب. لم يتم إنهاء الجلسة؛ أعد المحاولة بعد التحقق من اتصال Firebase وقواعد الأمان.',
+        isError: true,
+      );
+    } finally {
+      if (mounted) setState(() => _isDeletingAccount = false);
+    }
+  }
+
   Future<void> _signOut() async {
     final Future<void> Function()? callback = widget.onSignOut;
     if (callback == null) {
@@ -158,6 +264,11 @@ class _ProfilePageState extends State<ProfilePage> {
       appBar: AppBar(
         title: const Text('حسابي'),
         actions: <Widget>[
+          IconButton(
+            tooltip: 'حذف الحساب',
+            onPressed: _isDeletingAccount ? null : _deleteAccount,
+            icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFF9B382B)),
+          ),
           IconButton(
             tooltip: 'تسجيل الخروج',
             onPressed: _signOut,
@@ -354,6 +465,26 @@ class _ProfilePageState extends State<ProfilePage> {
                 onPressed: () => _editProfile(profile),
                 icon: const Icon(Icons.edit_outlined),
                 label: const Text('تعديل الملف الشخصي'),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _openLegal(LegalDocumentType.privacy),
+                      icon: const Icon(Icons.privacy_tip_outlined),
+                      label: const Text('الخصوصية'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _openLegal(LegalDocumentType.terms),
+                      icon: const Icon(Icons.description_outlined),
+                      label: const Text('الشروط'),
+                    ),
+                  ),
+                ],
               ),
             ],
           );
