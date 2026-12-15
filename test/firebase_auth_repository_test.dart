@@ -120,7 +120,6 @@ class _FailingProfileRepository extends FirestoreProfileRepository {
     String? preferredContentStyle,
     int? dailyTimeMinutes,
     String? preferredTime,
-    String? acceptedLegalVersion,
   }) async {
     throw StateError('Firestore is temporarily unavailable');
   }

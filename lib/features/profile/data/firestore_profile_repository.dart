@@ -22,7 +22,6 @@ class FirestoreProfileRepository {
     String? preferredContentStyle,
     int? dailyTimeMinutes,
     String? preferredTime,
-    String? acceptedLegalVersion,
   }) async {
     final String? email = user.email;
     if (email == null || email.isEmpty) {
@@ -78,10 +77,6 @@ class FirestoreProfileRepository {
     // Never overwrite an existing profile when the user signs in.
     if (snapshot.exists) return;
 
-    if (acceptedLegalVersion != null && acceptedLegalVersion != '1.0') {
-      throw ArgumentError.value(acceptedLegalVersion, 'acceptedLegalVersion');
-    }
-
     final Map<String, dynamic> profileData = <String, dynamic>{
       'uid': user.uid,
       'email': email,
@@ -93,10 +88,6 @@ class FirestoreProfileRepository {
       'updatedAt': FieldValue.serverTimestamp(),
       'schemaVersion': 1,
     };
-    if (acceptedLegalVersion != null) {
-      profileData['acceptedLegalVersion'] = acceptedLegalVersion;
-      profileData['acceptedLegalAt'] = FieldValue.serverTimestamp();
-    }
     _addOptionalProfileFields(
       profileData,
       age: age,
@@ -108,42 +99,6 @@ class FirestoreProfileRepository {
       preferredTime: preferredTime,
     );
     await userDocument.set(profileData);
-  }
-
-  /// Removes the user-owned documents created by the v1 client.
-  /// The Auth account is deleted by the presentation layer after this succeeds.
-  Future<void> deleteAccountData(User user) async {
-    final DocumentReference<Map<String, dynamic>> userDocument =
-        _users.doc(user.uid);
-
-    // Revoke the user's own administrator membership, if one exists.
-    await _firestore.collection('admins').doc(user.uid).delete();
-
-    const List<String> ownedCollections = <String>[
-      'savedContent',
-      'contentProgress',
-      'enrollments',
-      'programEnrollments',
-    ];
-
-    for (final String collectionName in ownedCollections) {
-      final CollectionReference<Map<String, dynamic>> collection =
-          userDocument.collection(collectionName);
-      while (true) {
-        final QuerySnapshot<Map<String, dynamic>> snapshot =
-            await collection.limit(400).get();
-        if (snapshot.docs.isEmpty) break;
-
-        final WriteBatch batch = _firestore.batch();
-        for (final QueryDocumentSnapshot<Map<String, dynamic>> document
-            in snapshot.docs) {
-          batch.delete(document.reference);
-        }
-        await batch.commit();
-      }
-    }
-
-    await userDocument.delete();
   }
 
   Future<Map<String, dynamic>?> fetchProfile(String uid) async {

@@ -8,6 +8,7 @@ import {
 } from '@firebase/rules-unit-testing';
 import {
   collection,
+  deleteDoc,
   deleteField,
   doc,
   getDoc,
@@ -335,6 +336,57 @@ test('program days remain locked until the user enrolls in a free published prog
       updatedAt: serverTimestamp(),
     }),
   );
+});
+
+test('new profiles can record the supported legal consent version', async () => {
+  const user = signedIn('consenting-user');
+  const acceptedProfile = profileData('consenting-user');
+  acceptedProfile.acceptedLegalVersion = '1.0';
+  acceptedProfile.acceptedLegalAt = serverTimestamp();
+  await assertSucceeds(setDoc(doc(user, 'users/consenting-user'), acceptedProfile));
+
+  const invalidUser = signedIn('invalid-consent-user');
+  const invalidProfile = profileData('invalid-consent-user');
+  invalidProfile.acceptedLegalVersion = '9.9';
+  invalidProfile.acceptedLegalAt = serverTimestamp();
+  await assertFails(setDoc(doc(invalidUser, 'users/invalid-consent-user'), invalidProfile));
+});
+
+test('users can delete only their own profile, enrollments, and admin membership', async () => {
+  const alice = signedIn('alice');
+  const bob = signedIn('bob');
+
+  await seed('users/alice', profileData('alice'));
+  await seed('users/alice/savedContent/saved-1', {
+    contentId: 'saved-1',
+    createdAt: new Date(),
+  });
+  await seed('users/alice/contentProgress/progress-1', {
+    contentId: 'progress-1',
+    completed: true,
+    completedAt: new Date(),
+    updatedAt: new Date(),
+  });
+  await seed('users/alice/enrollments/course-1', enrollmentData('alice', 'course-1'));
+  await seed('users/alice/programEnrollments/program-1', {
+    userId: 'alice',
+    programId: 'program-1',
+    status: 'active',
+    completedDayIds: [],
+    progressPercent: 0,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  await seed('admins/alice', { createdBy: 'owner' });
+
+  await assertSucceeds(deleteDoc(doc(alice, 'admins/alice')));
+  await assertFails(deleteDoc(doc(bob, 'admins/alice')));
+  await assertSucceeds(deleteDoc(doc(alice, 'users/alice/savedContent/saved-1')));
+  await assertSucceeds(deleteDoc(doc(alice, 'users/alice/contentProgress/progress-1')));
+  await assertSucceeds(deleteDoc(doc(alice, 'users/alice/enrollments/course-1')));
+  await assertSucceeds(deleteDoc(doc(alice, 'users/alice/programEnrollments/program-1')));
+  await assertFails(deleteDoc(doc(bob, 'users/alice')));
+  await assertSucceeds(deleteDoc(doc(alice, 'users/alice')));
 });
 
 test('manual payment requests remain disabled in the free first release', async () => {
