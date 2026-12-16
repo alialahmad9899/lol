@@ -22,9 +22,3 @@ flutter:
   uses-material-design: true
   assets:
     - assets/branding/logo.webp
-    - assets/fonts/OFL.txt
-  fonts:
-    - family: NotoSansArabic
-      fonts:
-        - asset: assets/fonts/NotoSansArabic-Variable.ttf
-          weight: 400
