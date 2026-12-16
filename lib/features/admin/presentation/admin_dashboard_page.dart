@@ -65,6 +65,13 @@ const _categoryFields = <_AdminFieldSpec>[
 
 const _contentFields = <_AdminFieldSpec>[
   _AdminFieldSpec('title', 'عنوان المحتوى', required: true),
+    _AdminFieldSpec(
+      'contentOrigin',
+      'مصدر المحتوى',
+      kind: _AdminFieldKind.choice,
+      defaultValue: 'rooh_original',
+      options: <String>['rooh_original', 'owner_supplied'],
+    ),
   _AdminFieldSpec('summary', 'وصف مختصر'),
   _AdminFieldSpec('body', 'النص الكامل', kind: _AdminFieldKind.multiline),
   _AdminFieldSpec('categoryId', 'معرّف التصنيف', required: true),
@@ -86,6 +93,13 @@ const _contentFields = <_AdminFieldSpec>[
 
 const _courseFields = <_AdminFieldSpec>[
   _AdminFieldSpec('title', 'اسم الكورس', required: true),
+    _AdminFieldSpec(
+      'contentOrigin',
+      'مصدر المحتوى',
+      kind: _AdminFieldKind.choice,
+      defaultValue: 'rooh_original',
+      options: <String>['rooh_original', 'owner_supplied'],
+    ),
   _AdminFieldSpec('summary', 'وصف مختصر'),
   _AdminFieldSpec('description', 'الوصف التفصيلي',
       kind: _AdminFieldKind.multiline),
@@ -103,6 +117,13 @@ const _courseFields = <_AdminFieldSpec>[
 
 const _lessonFields = <_AdminFieldSpec>[
   _AdminFieldSpec('title', 'عنوان الدرس', required: true),
+    _AdminFieldSpec(
+      'contentOrigin',
+      'مصدر المحتوى',
+      kind: _AdminFieldKind.choice,
+      defaultValue: 'rooh_original',
+      options: <String>['rooh_original', 'owner_supplied'],
+    ),
   _AdminFieldSpec('summary', 'وصف مختصر'),
   _AdminFieldSpec('body', 'نص الدرس', kind: _AdminFieldKind.multiline),
   _AdminFieldSpec('type', 'نوع الدرس',
@@ -117,6 +138,13 @@ const _lessonFields = <_AdminFieldSpec>[
 
 const _programFields = <_AdminFieldSpec>[
   _AdminFieldSpec('title', 'اسم البرنامج', required: true),
+    _AdminFieldSpec(
+      'contentOrigin',
+      'مصدر المحتوى',
+      kind: _AdminFieldKind.choice,
+      defaultValue: 'rooh_original',
+      options: <String>['rooh_original', 'owner_supplied'],
+    ),
   _AdminFieldSpec('summary', 'وصف مختصر'),
   _AdminFieldSpec('description', 'الوصف التفصيلي',
       kind: _AdminFieldKind.multiline),
@@ -134,6 +162,13 @@ const _programDayFields = <_AdminFieldSpec>[
   _AdminFieldSpec('dayNumber', 'رقم اليوم',
       kind: _AdminFieldKind.integer, required: true, defaultValue: 1),
   _AdminFieldSpec('title', 'عنوان المهمة', required: true),
+    _AdminFieldSpec(
+      'contentOrigin',
+      'مصدر المحتوى',
+      kind: _AdminFieldKind.choice,
+      defaultValue: 'rooh_original',
+      options: <String>['rooh_original', 'owner_supplied'],
+    ),
   _AdminFieldSpec('description', 'وصف مختصر'),
   _AdminFieldSpec('body', 'تفاصيل المهمة', kind: _AdminFieldKind.multiline),
   _AdminFieldSpec('sortOrder', 'ترتيب اليوم',
@@ -160,7 +195,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       builder: (BuildContext dialogContext) => AlertDialog(
         title: const Text('إعداد مكتبة البداية'),
         content: const Text(
-          'سيُضاف محتوى عربي مجاني أولي: جلسات وتمارين وكورس وبرنامج من سبعة أيام. '
+          'سيُضاف محتوى رُوح الأصلي المجاني: 31 مادة وجلسة وتمريناً، و3 كورسات بأربعة دروس لكل كورس، و3 برامج بسبعة أيام لكل برنامج. '
           'لن يتم تعديل أو استبدال أي سجل موجود مسبقاً.',
         ),
         actions: <Widget>[
@@ -314,7 +349,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               ),
               const SizedBox(height: 6),
               const Text(
-                'يضيف المحتوى العربي الأولي مرة واحدة، ولا يستبدل السجلات الموجودة.',
+                'المكتبة: 6 تصنيفات، 31 مادة وجلسة وتمريناً، 3 كورسات (12 درساً)، و3 برامج (21 يوماً). ولا يستبدل الإعداد أي سجل موجود.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: RoohTheme.mutedInk,
@@ -823,6 +858,10 @@ class _AdminEditorDialogState extends State<_AdminEditorDialog> {
         return 'صوتي';
       case 'video':
         return 'فيديو';
+      case 'rooh_original':
+        return 'محتوى رُوح الأصلي';
+      case 'owner_supplied':
+        return 'مادة مقدمة من صاحب المشروع';
       default:
         return value;
     }
