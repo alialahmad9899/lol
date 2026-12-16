@@ -275,7 +275,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/circle_of_influence',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'دائرة ما أستطيع التأثير فيه',
         'summary': 'ميّز بين ما يقع ضمن قدرتك وما يحتاج إلى تقبّل أو طلب مساعدة',
         'body': 'ارسم دائرتين على ورقة. اكتب في الدائرة الأولى الأمور التي تستطيع التأثير فيها مباشرة، مثل طريقة تنظيم وقتك أو السؤال الذي ستطرحه. وفي الثانية اكتب الأمور التي لا تتحكم بها وحدك، مثل قرارات الآخرين أو ما حدث في الماضي.\n\nاختر أمراً واحداً من الدائرة الأولى وحدد خطوة واقعية تجاهه. أما الأمر الآخر، فاكتب ما قد يساعدك على التعامل معه: الانتظار، طلب الدعم، أو وضع حد مناسب.\n\nالفكرة ليست أن تتحمل مسؤولية كل شيء، بل أن توجّه جهدك إلى المساحة المتاحة لك.',
@@ -290,7 +289,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/needs_check_in',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'ما الذي أحتاجه الآن؟',
         'summary': 'حوّل ملاحظة الشعور إلى سؤال لطيف عن الاحتياج',
@@ -307,7 +305,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/strengths_evidence',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'لاحظ ما تجيده بالفعل',
         'summary': 'اجمع أمثلة صغيرة على مهارات استخدمتها في حياتك',
         'body': 'قد نمرّ على الأمور التي نجحنا في القيام بها من دون أن نلاحظ المهارة التي استخدمناها. تذكّر موقفاً عادياً تعاملت معه بشكل مقبول: أنصتّ لشخص، أكملت مهمة، طلبت توضيحاً، أو بدأت من جديد بعد تأجيل.\n\nاكتب ما فعلته تحديداً، ثم سمِّ المهارة التي ظهرت: صبر، تنظيم، فضول، تعاون، مرونة، أو شجاعة.\n\nاختر مثالاً واحداً فقط. لا تبحث عن إنجاز كبير، ولا تقارن نفسك بغيرك؛ الهدف أن ترى أدلة واقعية على قدراتك اليومية.',
@@ -322,7 +319,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/mindful_pause',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'استراحة قصيرة بكامل الانتباه',
         'summary': 'حوّل دقيقتين عاديتين إلى مساحة هادئة للحضور',
@@ -339,7 +335,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/release_tension_gently',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'إرخاء لطيف لليدين والكتفين',
         'summary': 'حركات بسيطة لملاحظة الشد وإتاحة قدر من الراحة',
         'body': 'اجلس بوضع مريح واترك يديك في وضع طبيعي. لاحظ الكتفين من دون إجبارهما على الحركة. إذا كان ذلك مريحاً، ارفع الكتفين قليلاً ثم اتركهما يعودان إلى وضعهما الطبيعي، وحرّك الأصابع ببطء.\n\nكرر الحركة مرة أو مرتين فقط، وتوقف عن أي حركة تسبب ألماً أو انزعاجاً. يمكنك بدلاً من ذلك الاكتفاء بملاحظة ثقل اليدين وملامستهما للسطح.\n\nهذا تمرين راحة بسيط، وليس علاجاً للألم أو بديلاً عن استشارة مختص عند الحاجة.',
@@ -354,7 +349,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/restful_imagery',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'صورة ذهنية لمكان مريح',
         'summary': 'تخيّل مشهداً مألوفاً أو محايداً يمنحك إحساساً بالراحة',
@@ -371,7 +365,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/brain_dump',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'أفرغ الأفكار على الورق',
         'summary': 'أخرج المهام المتزاحمة من ذهنك ورتّبها دون استعجال',
         'body': 'اضبط مؤقتاً لثلاث دقائق واكتب كل ما يدور في ذهنك من مهام أو تذكيرات، من دون ترتيب أو تقييم. لا تكتب تفاصيل خاصة لا تريد الاحتفاظ بها.\n\nبعد ذلك ضع علامة بجانب ما يحتاج إلى خطوة منك اليوم، ودائرة حول ما يمكن تأجيله، وخطاً بجانب ما ينتظر شخصاً آخر أو لا يحتاج إلى إجراء الآن.\n\nاختر مهمة واحدة وابدأ بأصغر خطوة واضحة. القائمة وسيلة لتخفيف الحمل التنظيمي، وليست وعداً بإنجاز كل ما فيها.',
@@ -386,7 +379,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/define_next_action',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'حدّد الفعل التالي بوضوح',
         'summary': 'حوّل عبارة عامة إلى خطوة تبدأ بفعل محدد',
@@ -403,7 +395,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/focus_block',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'جلسة تركيز قصيرة',
         'summary': 'جرّب فترة عمل محددة يتبعها توقف مقصود',
         'body': 'اختر مهمة واحدة وحدد نتيجة صغيرة يمكن ملاحظتها. جهّز ما تحتاجه، وأبعد مشتتاً واحداً فقط بدلاً من محاولة ضبط كل شيء.\n\nاعمل لمدة خمس عشرة دقيقة أو مدة أقصر تناسب ظروفك. إذا ظهرت فكرة جانبية، دوّن كلمة عنها ثم عد إلى الخطوة الحالية. عندما ينتهي الوقت، توقف للحظة وقيّم إن كنت تحتاج إلى متابعة أم استراحة.\n\nيمكنك تغيير المدة في الأيام المزدحمة. الهدف تدريب الانتباه بطريقة واقعية، لا اختبار قدرتك على العمل المتواصل.',
@@ -418,7 +409,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/habit_recipe',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'صمّم عادة بحجم صغير',
         'summary': 'اكتب وصفة واضحة لعادة تستطيع تجربتها بسهولة',
@@ -435,7 +425,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/obstacle_plan',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'خطة مرنة للعوائق',
         'summary': 'استعد لما قد يعطّل عادتك من دون لوم أو تشدد',
         'body': 'فكّر في العادة الصغيرة التي اخترتها، ثم اكتب عائقاً واقعياً قد يظهر: ضيق الوقت، النسيان، التعب، أو تغير المكان.\n\nأكمل الجملة: «إذا حدث ___، فسأجرّب ___». إذا لم يتوفر الوقت المعتاد، قد تكون النسخة المختصرة مناسبة. وإذا نسيت، اربط التذكير بحدث يومي واضح.\n\nالخطة البديلة ليست عذراً ولا فشلاً؛ إنها طريقة لتقليل الاعتماد على الظروف المثالية. اختر بديلاً واحداً تستطيع تنفيذه فعلاً.',
@@ -450,7 +439,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/weekly_review',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'مراجعة أسبوعية بلا أحكام',
         'summary': 'لاحظ ما ناسبك وما يحتاج إلى تعديل في الأسبوع القادم',
@@ -467,7 +455,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/realistic_gratitude',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'امتنان واقعي دون إجبار',
         'summary': 'لاحظ تفصيلاً جيداً حدث اليوم مع السماح ببقية المشاعر',
         'body': 'فكّر في تفصيل واحد كان مقبولاً أو لطيفاً اليوم: كوب ماء في وقته، مساعدة بسيطة، لحظة ضحك، أو إنجاز خطوة صغيرة.\n\nاكتب ما حدث تحديداً ولماذا كان مهماً لك. لا تحتاج إلى اعتبار اليوم جميلاً كله، ولا إلى تجاهل أمر صعب مررت به.\n\nالامتنان هنا مجرد ملاحظة لتفصيل واحد، وليس واجباً أو طريقة لإلغاء المشاعر الأخرى. يمكنك تجاوز التمرين في أي يوم لا يناسبك.',
@@ -482,7 +469,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/end_of_work_ritual',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'طقس صغير لإنهاء العمل',
         'summary': 'اصنع فاصلاً واضحاً بين نهاية المهمة وبقية يومك',
@@ -499,7 +485,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/gentle_day_map',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'خريطة يوم واقعية',
         'summary': 'اختر الأولويات واترك مساحة لما قد يتغير',
         'body': 'اكتب ثلاثة أمور فقط: أمر أساسي يحتاج وقتك، أمر صغير سيكون من الجيد إنجازه، ومساحة راحة أو توقف تريد حمايتها.\n\nقدّر الوقت المطلوب لكل أمر، ثم اترك فراغاً بين المهام بدلاً من ملء اليوم بالكامل. إذا ظهرت أولوية جديدة، راجع القائمة واختر ما يمكن نقله.\n\nالخطة الجيدة تساعدك على الاختيار، ولا تلزمك بإكمال كل شيء. ابدأ بالأمر الأكثر أهمية أو الأسهل للانطلاق بحسب ظروفك.',
@@ -514,7 +499,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'content_items/clear_request',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'اطلب ما تحتاجه بوضوح',
         'summary': 'صيغة عملية للتعبير عن طلب محدد ومحترم',
@@ -531,7 +515,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/personal_boundary',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'عبارة بسيطة لحدّ شخصي',
         'summary': 'تدرّب على التعبير عن حدودك بلغة واضحة وهادئة',
         'body': 'اختر موقفاً بسيطاً ترغب فيه بتوضيح ما يناسبك. اكتب جملة قصيرة تبدأ بما تستطيع فعله أو ما لا يناسبك، مثل: «لا أستطيع اليوم، ويمكنني النظر في الأمر غداً» أو «أحتاج إلى وقت قبل أن أجيب».\n\nاقرأ الجملة ولاحظ إن كانت واضحة ومحترمة ولا تتضمن شرحاً أطول مما تريد. عدّلها لتناسب طريقتك في الكلام.\n\nالحدود تختلف باختلاف العلاقة والظرف. لا تستخدم هذه الصيغة في موقف قد يعرّضك للخطر؛ اختر ما يحفظ سلامتك أولاً.',
@@ -547,7 +530,6 @@ class InitialLibrarySeedRepository {
       path: 'content_items/reframe_goal',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'أعد صياغة هدفك إلى خطوة',
         'summary': 'انتقل من أمنية عامة إلى فعل قريب قابل للتجربة',
         'body': 'اكتب هدفاً عاماً يشغل بالك، مثل «أريد أن أتعلم» أو «أريد أن أرتب حياتي». اسأل نفسك: ما الجزء الذي أستطيع البدء به هذا الأسبوع؟\n\nحوّل الإجابة إلى فعل محدد له وقت أو مكان: قراءة صفحة، ترتيب ملف واحد، أو إجراء مكالمة استفسار.\n\nاختر خطوة يمكن تعديلها إذا تغيرت ظروفك. الهدف ليس أن تضمن النتيجة من الآن، بل أن تحدد تجربة أولى تمنحك معلومات تساعدك على المتابعة.',
@@ -562,7 +544,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'courses/focus_with_awareness',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'التركيز بوعي',
         'summary': 'أربع وحدات عملية لتنظيم الانتباه والعمل مع المقاطعات',
@@ -581,7 +562,6 @@ class InitialLibrarySeedRepository {
       path: 'courses/focus_with_awareness/lessons/notice_attention',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'افهم نمط انتباهك',
         'summary': 'لاحظ متى يكون تركيزك أسهل وما الذي يقاطعه',
         'body': 'راقب يوماً واحداً من دون محاولة تغيير كل شيء. اكتب متى كان الانتباه أسهل، وما نوع المقاطعات التي ظهرت: إشعارات، انتقال بين المهام، ضوضاء، أو تعب.\n\nاختر مثالين فقط، ثم اسأل: ما الظروف التي ساعدتني؟ وما التغيير الصغير الذي يمكنني تجربته غداً؟\n\nلا تقارن طاقتك بغيرك؛ تختلف ظروف التركيز من شخص إلى آخر ومن يوم إلى آخر.',
@@ -593,7 +573,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'courses/focus_with_awareness/lessons/choose_priority',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'اختر أولوية واحدة',
         'summary': 'رتب المهام بحسب الأهمية والخطوة التالية',
@@ -607,7 +586,6 @@ class InitialLibrarySeedRepository {
       path: 'courses/focus_with_awareness/lessons/work_with_interruptions',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'تعامل مع المقاطعات',
         'summary': 'استخدم ملاحظة قصيرة للعودة إلى المهمة',
         'body': 'عندما تتم مقاطعتك، سجّل كلمة تذكرك بما كنت تفعله، مثل «الفقرة الثانية» أو «مراجعة الجدول». إذا كانت المقاطعة غير عاجلة، عد إلى الكلمة ثم نفّذ الخطوة التالية.\n\nخصص مكاناً للأفكار التي تظهر أثناء العمل كي لا تضطر إلى تنفيذها فوراً. وإذا كانت المقاطعة مهمة أو تتعلق بسلامتك، تعامل معها أولاً.\n\nفي نهاية التجربة لاحظ أي طريقة ساعدتك على العودة، واحتفظ بها.',
@@ -620,7 +598,6 @@ class InitialLibrarySeedRepository {
       path: 'courses/focus_with_awareness/lessons/finish_and_rest',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'اختم الجلسة واسترح',
         'summary': 'تعلم التوقف المقصود وتحديد نقطة العودة',
         'body': 'قبل إنهاء جلسة العمل، اكتب ما أنجزته وما الخطوة التالية. أغلق ما لا تحتاج إليه، ثم امنح نفسك استراحة قصيرة مناسبة.\n\nالراحة جزء من تنظيم الجهد وليست مكافأة لا تستحقها إلا بعد إنجاز كل شيء. اختر ما يناسبك: شرب الماء، تغيير وضعية الجلوس، أو الابتعاد قليلاً عن الشاشة.\n\nعند العودة، ابدأ من الخطوة المكتوبة بدلاً من إعادة التخطيط من الصفر.',
@@ -632,7 +609,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'courses/build_habits_gently',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'بناء العادات بلطف',
         'summary': 'أربع وحدات لتحويل النية إلى عادة صغيرة ومرنة',
@@ -651,7 +627,6 @@ class InitialLibrarySeedRepository {
       path: 'courses/build_habits_gently/lessons/select_small_habit',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'اختر عادة صغيرة',
         'summary': 'ابدأ بسلوك واضح يناسب وقتك الحالي',
         'body': 'اكتب سلوكاً ترغب في تكراره، ثم قلّصه إلى نسخة تستغرق دقيقة أو دقيقتين. إذا أردت القراءة، ابدأ بفقرة. وإذا أردت ترتيب المكان، ابدأ بسطح واحد.\n\nاسأل: هل أستطيع تنفيذ هذه الخطوة في يوم مزدحم؟ إذا كانت الإجابة لا، صغّرها أكثر.\n\nاجعل معيار البداية هو القيام بالفعل الصغير، وليس الوصول إلى نتيجة مثالية.',
@@ -663,7 +638,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'courses/build_habits_gently/lessons/attach_habit',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'اربطها بتذكير موجود',
         'summary': 'اختر حدثاً يومياً يذكرك بالفعل الجديد',
@@ -677,7 +651,6 @@ class InitialLibrarySeedRepository {
       path: 'courses/build_habits_gently/lessons/prepare_environment',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'هيّئ البيئة لتسهيل البداية',
         'summary': 'اجعل السلوك المطلوب أسهل والعائق أقل',
         'body': 'فكر في الشيء الذي يجعل بداية العادة أسهل: وضع الكتاب قرب المقعد، تجهيز زجاجة الماء، أو كتابة تذكير على ورقة.\n\nثم لاحظ عائقاً واحداً يمكن تخفيفه، مثل كثرة الخطوات أو الحاجة إلى البحث عن الأدوات. لا تحتاج إلى إعادة تنظيم حياتك بالكامل؛ غيّر تفصيلاً واحداً فقط.\n\nاختبر التعديل ولاحظ إن كان قد جعل البداية أكثر سهولة.',
@@ -690,7 +663,6 @@ class InitialLibrarySeedRepository {
       path: 'courses/build_habits_gently/lessons/restart_after_pause',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'title': 'عد إلى العادة بعد الانقطاع',
         'summary': 'تعامل مع التوقف كفرصة للمراجعة لا كفشل',
         'body': 'إذا توقفت عن العادة يوماً أو أكثر، لا تبدأ بتعويض ما فاتك. اسأل: هل كانت الخطوة كبيرة؟ هل تغير وقتي؟ هل احتجت إلى تذكير أو دعم مختلف؟\n\nاختر تعديلاً واحداً ثم نفّذ النسخة الصغيرة في أقرب فرصة مناسبة. يمكنك إعادة البداية من مستوى أبسط من السابق.\n\nالاستمرارية لا تعني عدم الانقطاع أبداً؛ بل تعني امتلاك طريقة واقعية للعودة والتعديل.',
@@ -702,7 +674,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_of_focus',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'سبعة أيام من التركيز الهادئ',
         'summary': 'برنامج مجاني لتجربة تنظيم الانتباه خطوة بخطوة',
@@ -719,7 +690,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_of_focus/days/day_01',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 1,
         'title': 'راقب انتباهك',
         'description': 'لاحظ متى يسهل عليك التركيز',
@@ -730,7 +700,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_of_focus/days/day_02',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'dayNumber': 2,
         'title': 'اختر أولوية واحدة',
@@ -743,7 +712,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_of_focus/days/day_03',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 3,
         'title': 'جهّز مساحة العمل',
         'description': 'خفف مشتتاً واحداً',
@@ -754,7 +722,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_of_focus/days/day_04',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'dayNumber': 4,
         'title': 'جرّب فترة تركيز قصيرة',
@@ -767,7 +734,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_of_focus/days/day_05',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 5,
         'title': 'تدرّب على العودة',
         'description': 'استخدم إشارة للرجوع بعد المقاطعة',
@@ -778,7 +744,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_of_focus/days/day_06',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'dayNumber': 6,
         'title': 'اجعل الاستراحة جزءاً من الخطة',
@@ -791,7 +756,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_of_focus/days/day_07',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 7,
         'title': 'ضع طريقتك الخاصة',
         'description': 'احتفظ بخطوة واحدة نجحت معك',
@@ -802,7 +766,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_small_habits',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'title': 'سبعة أيام لبناء عادة صغيرة',
         'summary': 'برنامج مجاني لتحويل نية واحدة إلى تجربة قابلة للاستمرار',
@@ -819,7 +782,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_small_habits/days/day_01',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 1,
         'title': 'اختر ما يهمك',
         'description': 'حدد سلوكاً واحداً ترغب في تجربته',
@@ -830,7 +792,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_small_habits/days/day_02',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'dayNumber': 2,
         'title': 'صغّر الخطوة',
@@ -843,7 +804,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_small_habits/days/day_03',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 3,
         'title': 'اختر تذكيراً',
         'description': 'اربط العادة بلحظة يومية موجودة',
@@ -854,7 +814,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_small_habits/days/day_04',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'dayNumber': 4,
         'title': 'جهّز ما تحتاجه',
@@ -867,7 +826,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_small_habits/days/day_05',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 5,
         'title': 'جرّب العادة',
         'description': 'نفذ النسخة الصغيرة مرة واحدة',
@@ -879,7 +837,6 @@ class InitialLibrarySeedRepository {
       path: 'programs/seven_days_small_habits/days/day_06',
       data: <String, Object>{
         'contentOrigin': 'rooh_original',
-        'contentOrigin': 'rooh_original',
         'dayNumber': 6,
         'title': 'استعد ليوم غير مثالي',
         'description': 'اكتب بديلاً مناسباً عند الانشغال',
@@ -890,7 +847,6 @@ class InitialLibrarySeedRepository {
     InitialSeedDocument(
       path: 'programs/seven_days_small_habits/days/day_07',
       data: <String, Object>{
-        'contentOrigin': 'rooh_original',
         'contentOrigin': 'rooh_original',
         'dayNumber': 7,
         'title': 'راجع وعدّل',

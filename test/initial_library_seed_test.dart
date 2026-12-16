@@ -43,6 +43,18 @@ void main() {
       }
     });
 
+    test('tags every seeded content record with its origin', () {
+      const documents = InitialLibrarySeedRepository.initialDocuments;
+      final contentDocuments = documents.where(
+        (InitialSeedDocument item) => !item.path.startsWith('categories/'),
+      );
+
+      expect(contentDocuments.length, 70);
+      for (final InitialSeedDocument item in contentDocuments) {
+        expect(item.data['contentOrigin'], 'rooh_original');
+      }
+    });
+
     test('includes three free published courses with four lessons each', () {
       const documents = InitialLibrarySeedRepository.initialDocuments;
       final courseDocuments = documents.where(
