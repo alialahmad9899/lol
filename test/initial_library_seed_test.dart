@@ -9,7 +9,7 @@ void main() {
           .toList(growable: false);
 
       expect(paths.toSet().length, paths.length);
-      expect(paths.length, 76);
+      expect(paths.length, 97);
     });
 
     test('publishes original content under valid category identifiers', () {
@@ -32,7 +32,7 @@ void main() {
         'change',
         'daily',
       ]));
-      expect(contentItems.length, 31);
+      expect(contentItems.length, 39);
 
       for (final InitialSeedDocument item in contentItems) {
         expect(item.data['status'], 'published');
@@ -49,7 +49,7 @@ void main() {
         (InitialSeedDocument item) => !item.path.startsWith('categories/'),
       );
 
-      expect(contentDocuments.length, 70);
+      expect(contentDocuments.length, 91);
       for (final InitialSeedDocument item in contentDocuments) {
         expect(item.data['contentOrigin'], 'rooh_original');
       }
@@ -63,7 +63,7 @@ void main() {
             item.path.split('/').length == 2,
       ).toList(growable: false);
 
-      expect(courseDocuments.length, 3);
+      expect(courseDocuments.length, 4);
       for (final InitialSeedDocument course in courseDocuments) {
         expect(course.data['status'], 'published');
         expect(course.data['isFree'], isTrue);
@@ -91,7 +91,7 @@ void main() {
             item.path.split('/').length == 2,
       ).toList(growable: false);
 
-      expect(programDocuments.length, 3);
+      expect(programDocuments.length, 4);
       for (final InitialSeedDocument program in programDocuments) {
         expect(program.data['status'], 'published');
         expect(program.data['isFree'], isTrue);

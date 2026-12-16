@@ -195,7 +195,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       builder: (BuildContext dialogContext) => AlertDialog(
         title: const Text('إعداد مكتبة البداية'),
         content: const Text(
-          'سيُضاف محتوى رُوح الأصلي المجاني: 31 مادة وجلسة وتمريناً، و3 كورسات بأربعة دروس لكل كورس، و3 برامج بسبعة أيام لكل برنامج. '
+          'سيُضاف محتوى رُوح الأصلي المجاني: 39 مادة وجلسة وتمريناً، و4 كورسات بأربعة دروس لكل كورس، و4 برامج بسبعة أيام لكل برنامج. '
           'لن يتم تعديل أو استبدال أي سجل موجود مسبقاً.',
         ),
         actions: <Widget>[
@@ -349,7 +349,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               ),
               const SizedBox(height: 6),
               const Text(
-                'المكتبة: 6 تصنيفات، 31 مادة وجلسة وتمريناً، 3 كورسات (12 درساً)، و3 برامج (21 يوماً). ولا يستبدل الإعداد أي سجل موجود.',
+                'المكتبة: 6 تصنيفات، 39 مادة وجلسة وتمريناً، 4 كورسات (16 درساً)، و4 برامج (28 يوماً). ولا يستبدل الإعداد أي سجل موجود.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: RoohTheme.mutedInk,
