@@ -7,6 +7,7 @@ import '../data/admin_audit_repository.dart';
 import '../data/initial_library_seed_repository.dart';
 import 'admin_users_page.dart';
 import 'admin_audit_page.dart';
+import 'admin_reports_page.dart';
 
 enum _AdminFieldKind {
   text,
@@ -389,6 +390,21 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const AdminAuditPage(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              _AdminSectionCard(
+                spec: const _AdminSectionSpec(
+                  title: 'التقارير والإحصاءات',
+                  description:
+                      'ملخص عدد الحسابات والتصنيفات والمحتوى والكورسات والبرامج',
+                  collectionPath: 'admin_reports',
+                  fields: <_AdminFieldSpec>[],
+                ),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AdminReportsPage(),
                   ),
                 ),
               ),
