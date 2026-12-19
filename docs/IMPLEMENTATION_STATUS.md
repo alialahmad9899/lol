@@ -37,8 +37,9 @@
 - CI معدّ لبناء Debug APK وRelease APK وAPK منفصلة حسب ABI وAAB تجريبي.
 
 ## التحقق البرمجي
-- آخر CI ناجح قبل هذه الدفعة: تشغيل 163 على commit \`de1b45e\`، ونجح في Firestore Emulator وformat وanalyze وFlutter tests وDebug APK وRelease-mode APK.
-- التعديلات اللاحقة على ذلك التشغيل تحتاج نتيجة CI جديدة قبل اعتبارها مجتازة.
+- CI رقم 173 على commit \`7abe363\` نجح في اختبارات قواعد Firestore وDart format وFlutter analyze وFlutter tests وبناء ورفع Debug APK وRelease-mode test APK وAPK منفصلة حسب ABI وAAB.
+- CI رقم 172 على commit \`b5c0449\` نجح أيضاً.
+- CI رقم 174 للتحقق من سجل نشاط الإدارة جارٍ على commit \`c67564c\`؛ لا تُعتمد هذه الدفعة قبل نجاحه.
 - لا يوجد اختبار ناجح موثق على مشروع Firebase السحابي أو هاتف Android فعلي.
 
 ## ما يتطلب حساب Firebase أو جهاز المالك
