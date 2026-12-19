@@ -55,7 +55,7 @@ void main() {
       }
     });
 
-    test('includes three free published courses with four lessons each', () {
+    test('includes four free published courses with four lessons each', () {
       const documents = InitialLibrarySeedRepository.initialDocuments;
       final courseDocuments = documents.where(
         (InitialSeedDocument item) =>
@@ -83,7 +83,7 @@ void main() {
       }
     });
 
-    test('includes three free published seven-day programs', () {
+    test('includes four free published seven-day programs', () {
       const documents = InitialLibrarySeedRepository.initialDocuments;
       final programDocuments = documents.where(
         (InitialSeedDocument item) =>

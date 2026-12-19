@@ -406,3 +406,54 @@ test('manual payment requests remain disabled in the free first release', async 
   );
   await assertFails(getDocs(collection(alice, 'paymentRequests')));
 });
+
+
+test('administrator activity logs are private, actor-bound, and append-only', async () => {
+  const admin = signedIn('admin');
+  const alice = signedIn('alice');
+
+  await seed('admins/admin', { createdBy: 'owner' });
+
+  const validEntry = {
+    actorUid: 'admin',
+    action: 'create',
+    entityPath: 'content_items',
+    entityId: 'new-item',
+    entityTitle: 'جلسة جديدة',
+    summary: 'إضافة سجل جديد: جلسة جديدة',
+    createdAt: serverTimestamp(),
+  };
+
+  await assertSucceeds(
+    setDoc(doc(admin, 'admin_audit_logs/log-1'), validEntry),
+  );
+  await assertSucceeds(getDoc(doc(admin, 'admin_audit_logs/log-1')));
+  await assertSucceeds(getDocs(collection(admin, 'admin_audit_logs')));
+
+  await assertFails(getDoc(doc(alice, 'admin_audit_logs/log-1')));
+  await assertFails(getDocs(collection(alice, 'admin_audit_logs')));
+  await assertFails(
+    setDoc(doc(alice, 'admin_audit_logs/forged'), {
+      ...validEntry,
+      actorUid: 'alice',
+    }),
+  );
+  await assertFails(
+    setDoc(doc(admin, 'admin_audit_logs/spoofed'), {
+      ...validEntry,
+      actorUid: 'alice',
+    }),
+  );
+  await assertFails(
+    setDoc(doc(admin, 'admin_audit_logs/invalid-action'), {
+      ...validEntry,
+      action: 'delete-everything',
+    }),
+  );
+  await assertFails(
+    updateDoc(doc(admin, 'admin_audit_logs/log-1'), {
+      summary: 'تم التلاعب بالسجل',
+    }),
+  );
+  await assertFails(deleteDoc(doc(admin, 'admin_audit_logs/log-1')));
+});

@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../data/admin_repository.dart';
+import '../data/admin_audit_repository.dart';
 import '../data/initial_library_seed_repository.dart';
 import 'admin_users_page.dart';
+import 'admin_audit_page.dart';
 
 enum _AdminFieldKind {
   text,
@@ -217,9 +219,27 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       final InitialLibrarySeedResult result =
           await InitialLibrarySeedRepository().seedIfMissing();
       if (!mounted) return;
+      bool auditSaved = true;
+      if (result.created > 0) {
+        try {
+          await AdminAuditRepository().record(
+            actorUid: widget.userId,
+            action: 'seed',
+            entityPath: 'library',
+            entityId: 'initial-library',
+            entityTitle: 'مكتبة البداية',
+            summary:
+                'إضافة ${result.created} سجلاً جديداً وتجاوز ${result.skipped} سجلاً موجوداً.',
+          );
+        } catch (_) {
+          auditSaved = false;
+        }
+      }
       final String message = result.created == 0
           ? 'مكتبة البداية موجودة مسبقاً؛ لم نغيّر أي محتوى.'
-          : 'تمت إضافة ${result.created} سجلاً، وتجاوز ${result.skipped} سجلاً موجوداً.';
+          : auditSaved
+              ? 'تمت إضافة ${result.created} سجلاً، وتجاوز ${result.skipped} سجلاً موجوداً.'
+              : 'تمت إضافة المحتوى، لكن تعذر حفظ العملية في سجل النشاط.';
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(message),
@@ -360,6 +380,21 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               const SizedBox(height: 18),
               _AdminSectionCard(
                 spec: const _AdminSectionSpec(
+                  title: 'سجل نشاط الإدارة',
+                  description:
+                      'مراجعة آخر عمليات الإضافة والتعديل والنشر وتهيئة المكتبة',
+                  collectionPath: 'admin_audit_logs',
+                  fields: <_AdminFieldSpec>[],
+                ),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AdminAuditPage(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              _AdminSectionCard(
+                spec: const _AdminSectionSpec(
                   title: 'المستخدمون',
                   description:
                       'عرض الحسابات المسجلة وأهدافها واهتماماتها',
@@ -380,7 +415,10 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     spec: section,
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => _AdminRecordsPage(spec: section),
+                        builder: (_) => _AdminRecordsPage(
+                          spec: section,
+                          adminUserId: widget.userId,
+                        ),
                       ),
                     ),
                   ),
@@ -403,11 +441,13 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 class _AdminRecordsPage extends StatefulWidget {
   const _AdminRecordsPage({
     required this.spec,
+    required this.adminUserId,
     this.collectionPath,
     this.title,
   });
 
   final _AdminSectionSpec spec;
+  final String adminUserId;
   final String? collectionPath;
   final String? title;
 
@@ -429,6 +469,27 @@ class __AdminRecordsPageState extends State<_AdminRecordsPage> {
         backgroundColor: error ? const Color(0xFF9B382B) : RoohTheme.primary,
       ),
     );
+  }
+
+  Future<bool> _recordAudit({
+    required String action,
+    required String entityId,
+    required String entityTitle,
+    required String summary,
+  }) async {
+    try {
+      await AdminAuditRepository().record(
+        actorUid: widget.adminUserId,
+        action: action,
+        entityPath: widget.collectionPath ?? widget.spec.collectionPath,
+        entityId: entityId,
+        entityTitle: entityTitle,
+        summary: summary,
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<Map<String, dynamic>?> _editDialog({
@@ -460,12 +521,26 @@ class __AdminRecordsPageState extends State<_AdminRecordsPage> {
 
     try {
       _applyFreeReleasePolicy(data);
-      await _collection.add(<String, dynamic>{
+      final DocumentReference<Map<String, dynamic>> created =
+          await _collection.add(<String, dynamic>{
         ...data,
         'createdAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
       });
-      _showMessage('تمت إضافة السجل.');
+      final String title =
+          data['title'] is String ? data['title'] as String : created.id;
+      final bool auditSaved = await _recordAudit(
+        action: 'create',
+        entityId: created.id,
+        entityTitle: title,
+        summary: 'إضافة سجل جديد: $title',
+      );
+      _showMessage(
+        auditSaved
+            ? 'تمت إضافة السجل.'
+            : 'تمت إضافة السجل، لكن تعذر تسجيل العملية في سجل النشاط.',
+        error: !auditSaved,
+      );
     } catch (_) {
       _showMessage('تعذرت الإضافة. تحقق من الحقول والصلاحيات.', error: true);
     }
@@ -485,7 +560,20 @@ class __AdminRecordsPageState extends State<_AdminRecordsPage> {
         ...data,
         'updatedAt': FieldValue.serverTimestamp(),
       });
-      _showMessage('تم حفظ التعديلات.');
+      final String title =
+          data['title'] is String ? data['title'] as String : document.id;
+      final bool auditSaved = await _recordAudit(
+        action: 'update',
+        entityId: document.id,
+        entityTitle: title,
+        summary: 'تعديل السجل: $title',
+      );
+      _showMessage(
+        auditSaved
+            ? 'تم حفظ التعديلات.'
+            : 'تم حفظ التعديلات، لكن تعذر تسجيل العملية في سجل النشاط.',
+        error: !auditSaved,
+      );
     } catch (_) {
       _showMessage('تعذر حفظ التعديلات. تحقق من الحقول والصلاحيات.', error: true);
     }
@@ -504,8 +592,23 @@ class __AdminRecordsPageState extends State<_AdminRecordsPage> {
         'status': nextStatus,
         'updatedAt': FieldValue.serverTimestamp(),
       });
+      final String title =
+          document.data()?['title']?.toString() ?? document.id;
+      final bool auditSaved = await _recordAudit(
+        action: nextStatus == 'published' ? 'publish' : 'unpublish',
+        entityId: document.id,
+        entityTitle: title,
+        summary: nextStatus == 'published'
+            ? 'نشر السجل: $title'
+            : 'إلغاء نشر السجل: $title',
+      );
       _showMessage(
-        nextStatus == 'published' ? 'تم نشر المحتوى.' : 'تم إلغاء النشر.',
+        !auditSaved
+            ? 'تم تغيير حالة النشر، لكن تعذر تسجيل العملية في سجل النشاط.'
+            : nextStatus == 'published'
+                ? 'تم نشر المحتوى.'
+                : 'تم إلغاء النشر.',
+        error: !auditSaved,
       );
     } catch (_) {
       _showMessage('تعذر تغيير حالة النشر.', error: true);
@@ -529,6 +632,7 @@ class __AdminRecordsPageState extends State<_AdminRecordsPage> {
       MaterialPageRoute<void>(
         builder: (_) => _AdminRecordsPage(
           spec: childSpec,
+          adminUserId: widget.adminUserId,
           collectionPath: widget.spec.collectionPath +
               '/' +
               document.id +

@@ -223,6 +223,50 @@ service cloud.firestore {
         ).data.status == 'active';
     }
 
+    match /admin_audit_logs/{logId} {
+      // Admins may review logs. Entries are append-only and tied to the caller.
+      allow get, list: if isAdmin();
+
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'actorUid',
+          'action',
+          'entityPath',
+          'entityId',
+          'entityTitle',
+          'summary',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'actorUid',
+          'action',
+          'entityPath',
+          'entityId',
+          'entityTitle',
+          'summary',
+          'createdAt'
+        ])
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.action in [
+          'create',
+          'update',
+          'publish',
+          'unpublish',
+          'seed'
+        ]
+        && request.resource.data.entityPath is string
+        && request.resource.data.entityPath.size() <= 240
+        && request.resource.data.entityId is string
+        && request.resource.data.entityId.size() <= 128
+        && request.resource.data.entityTitle is string
+        && request.resource.data.entityTitle.size() <= 160
+        && request.resource.data.summary is string
+        && request.resource.data.summary.size() <= 500
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
     match /paymentRequests/{requestId} {
       // Manual payments are disabled in the free first release.
       allow read, write: if false;
